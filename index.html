@@ -97,13 +97,10 @@
       backdrop-filter: blur(8px);
     }
 
-    .nav-brand-btn {
+    .nav-brand-link {
       display: inline-flex;
       align-items: center;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
+      text-decoration: none;
     }
 
     .nav-brand-logo {
@@ -160,7 +157,7 @@
       border: 1px solid rgba(59, 232, 255, 0.25);
     }
 
-    /* --- JOBB OLDALI EGYMÁS ALATTI MENÜ --- */
+    /* --- JOBB OLDALI EGYMÁS ALATTI GOMBOK --- */
     .right-stack {
       position: fixed;
       right: 28px;
@@ -168,8 +165,8 @@
       transform: translateY(-50%);
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      width: 190px;
+      gap: 9px;
+      width: 205px;
       z-index: 20;
     }
 
@@ -190,8 +187,7 @@
       transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .side-btn:hover,
-    .side-btn.active {
+    .side-btn:hover {
       transform: translateX(-2px);
       border-color: rgba(59, 232, 255, 0.45);
       background: rgba(34, 38, 46, 0.95);
@@ -200,31 +196,6 @@
     .ext-icon {
       font-size: 11px;
       opacity: 0.75;
-    }
-
-    .tab-panel {
-      display: none;
-      max-width: 640px;
-      width: 100%;
-      margin-top: 22px;
-      padding: 18px 22px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      text-align: left;
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--text-muted);
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    .tab-panel h2 {
-      font-size: 16px;
-      color: var(--text-main);
-      margin-bottom: 8px;
     }
 
     @media (max-width: 768px) {
@@ -252,9 +223,9 @@
 
   <div class="page-wrap">
     <header class="topbar">
-      <button type="button" class="nav-brand-btn" id="resetHomeBtn" title="StageMTA">
+      <a href="#" class="nav-brand-link" title="StageMTA">
         <img src="./StageMTA.jpg" alt="StageMTA" class="nav-brand-logo" />
-      </button>
+      </a>
     </header>
 
     <div class="main-layout">
@@ -265,25 +236,29 @@
         <div class="online-pill">
           <span id="onlineCount">32 online játékos</span>
         </div>
-
-        <section id="tab-changelog" class="tab-panel">
-          <h2>Changelog</h2>
-          <p>Ide kerülnek a StageMTA legfrissebb szerver- és rendszerfrissítései.</p>
-        </section>
-
-        <section id="tab-premium" class="tab-panel">
-          <h2>Prémium</h2>
-          <p>Ide jöhetnek a prémium csomagok és támogatási infók.</p>
-        </section>
       </main>
 
       <aside class="right-stack">
-        <button type="button" class="side-btn" data-tab="changelog">
+        <a href="#ucp" class="side-btn">
+          <span>UCP</span>
+          <span class="ext-icon">↗</span>
+        </a>
+        <a href="#forum" class="side-btn">
+          <span>Fórum</span>
+          <span class="ext-icon">↗</span>
+        </a>
+        <a href="#launcher" class="side-btn">
+          <span>Launcher letöltés</span>
+          <span class="ext-icon">↓</span>
+        </a>
+        <a href="#changelog" class="side-btn">
           <span>Changelog</span>
-        </button>
-        <button type="button" class="side-btn" data-tab="premium">
+          <span class="ext-icon">↗</span>
+        </a>
+        <a href="#premium" class="side-btn">
           <span>Prémium</span>
-        </button>
+          <span class="ext-icon">↗</span>
+        </a>
         <a href="https://discord.gg/" target="_blank" rel="noopener noreferrer" class="side-btn">
           <span>Discord</span>
           <span class="ext-icon">↗</span>
@@ -297,7 +272,6 @@
   </div>
 
   <script>
-    // Preloader logika
     (function () {
       const preloader = document.getElementById("stagemta-preloader");
       const bar = document.getElementById("stagemta-preloader-bar");
@@ -340,29 +314,6 @@
         pageLoaded = true;
         finishPreloader();
       }, 9000);
-    })();
-
-    // Jobb oldali Changelog / Prémium panel váltás
-    (function () {
-      const tabButtons = document.querySelectorAll(".side-btn[data-tab]");
-      const changelogPanel = document.getElementById("tab-changelog");
-      const premiumPanel = document.getElementById("tab-premium");
-      const resetHomeBtn = document.getElementById("resetHomeBtn");
-
-      function openTab(tab) {
-        tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-        changelogPanel.classList.toggle("active", tab === "changelog");
-        premiumPanel.classList.toggle("active", tab === "premium");
-      }
-
-      tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const isAlreadyActive = btn.classList.contains("active");
-          openTab(isAlreadyActive ? null : btn.dataset.tab);
-        });
-      });
-
-      resetHomeBtn.addEventListener("click", () => openTab(null));
     })();
   </script>
 </body>
