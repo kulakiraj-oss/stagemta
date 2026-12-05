@@ -137,33 +137,24 @@
     }
 
     .hero-logo {
-      width: 108px;
-      height: 108px;
+      width: 155px;
+      height: 155px;
       object-fit: contain;
       mix-blend-mode: lighten;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       user-select: none;
     }
 
-    .hero-title {
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      color: var(--text-main);
-      margin-bottom: 10px;
+    .hero-welcome {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.3px;
+      color: #ffffff;
     }
 
-    .online-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #7dd3fc;
-      background: rgba(25, 181, 230, 0.16);
-      border: 1px solid rgba(59, 232, 255, 0.25);
+    .hero-welcome .brand-highlight {
+      color: var(--accent-bright);
     }
 
     /* --- JOBB OLDALI EGYMÁS ALATTI GOMBOK --- */
@@ -213,6 +204,15 @@
         gap: 24px;
       }
 
+      .hero-logo {
+        width: 130px;
+        height: 130px;
+      }
+
+      .hero-welcome {
+        font-size: 28px;
+      }
+
       .right-stack {
         position: static;
         transform: none;
@@ -241,11 +241,10 @@
     <div class="main-layout">
       <main class="hero">
         <img src="./StageMTA.jpg" alt="StageMTA logó" class="hero-logo" />
-        <h1 class="hero-title">StageMTA</h1>
-
-        <div class="online-pill">
-          <span id="onlineCount">32 online játékos</span>
-        </div>
+        <h1 class="hero-welcome">
+          Üdvözlünk a<br />
+          <span class="brand-highlight">StageMTA</span> oldalán!
+        </h1>
       </main>
 
       <aside class="right-stack">
