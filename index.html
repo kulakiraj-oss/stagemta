@@ -20,7 +20,7 @@
       background: #1b1c1f;
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
     }
 
     #stagemta-preloader.is-done {
@@ -84,32 +84,34 @@
         bar.style.width = "100%";
         setTimeout(() => {
           preloader.classList.add("is-done");
-          setTimeout(() => preloader.remove(), 500);
-        }, 180);
+          setTimeout(() => preloader.remove(), 650);
+        }, 450);
       }
 
       const timer = setInterval(() => {
         if (!pageLoaded) {
-          const step = progress < 40 ? 6 : progress < 75 ? 3 : 1;
-          progress = Math.min(88, progress + step);
-          bar.style.width = progress + "%";
+          const step = progress < 35 ? 2.2 : progress < 65 ? 1.3 : 0.6;
+          progress = Math.min(86, progress + step);
+          bar.style.width = progress.toFixed(1) + "%";
         } else {
-          progress = Math.min(100, progress + 14);
-          bar.style.width = progress + "%";
+          progress = Math.min(100, progress + 3.5);
+          bar.style.width = progress.toFixed(1) + "%";
           if (progress >= 100) {
             finishPreloader();
           }
         }
-      }, 35);
+      }, 60);
 
       window.addEventListener("load", () => {
-        pageLoaded = true;
+        setTimeout(() => {
+          pageLoaded = true;
+        }, 600);
       });
 
       setTimeout(() => {
         pageLoaded = true;
         finishPreloader();
-      }, 6000);
+      }, 9000);
     })();
   </script>
 </body>
