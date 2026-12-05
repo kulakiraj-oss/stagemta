@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StageMTA</title>
+
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <style>
+    #stagemta-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      background: #1b1c1f;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #stagemta-preloader.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .stagemta-preloader__logo {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      border-radius: 16px;
+      user-select: none;
+    }
+
+    .stagemta-preloader__track {
+      width: 240px;
+      max-width: 75vw;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stagemta-preloader__bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #19b5e6, #3be8ff);
+      border-radius: 999px;
+      transition: width 0.14s linear;
+    }
+  </style>
+</head>
+<body>
+  <div id="stagemta-preloader" aria-hidden="true">
+    <img src="./StageMTA.jpg" alt="StageMTA" class="stagemta-preloader__logo" />
+    <div class="stagemta-preloader__track">
+      <div id="stagemta-preloader-bar" class="stagemta-preloader__bar"></div>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- Ide jön a meglévő oldalad tartalma -->
+    <h1>StageMTA</h1>
+  </main>
+
+  <script src="./js/app.js"></script>
+  <script>
+    (function () {
+      const preloader = document.getElementById("stagemta-preloader");
+      const bar = document.getElementById("stagemta-preloader-bar");
+      if (!preloader || !bar) return;
+
+      let progress = 0;
+      let pageLoaded = false;
+
+      function finishPreloader() {
+        clearInterval(timer);
+        progress = 100;
+        bar.style.width = "100%";
+        setTimeout(() => {
+          preloader.classList.add("is-done");
+          setTimeout(() => preloader.remove(), 500);
+        }, 180);
+      }
+
+      const timer = setInterval(() => {
+        if (!pageLoaded) {
+          const step = progress < 40 ? 6 : progress < 75 ? 3 : 1;
+          progress = Math.min(88, progress + step);
+          bar.style.width = progress + "%";
+        } else {
+          progress = Math.min(100, progress + 14);
+          bar.style.width = progress + "%";
+          if (progress >= 100) {
+            finishPreloader();
+          }
+        }
+      }, 35);
+
+      window.addEventListener("load", () => {
+        pageLoaded = true;
+      });
+
+      setTimeout(() => {
+        pageLoaded = true;
+        finishPreloader();
+      }, 6000);
+    })();
+  </script>
+</body>
+</html>
