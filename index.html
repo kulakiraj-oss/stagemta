@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StageMTA</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
     :root {
@@ -196,7 +197,7 @@
     }
 
     .hero-welcome {
-      font-size: 38px;
+      font-size: 46px;
       font-weight: 800;
       line-height: 1.18;
       letter-spacing: -0.3px;
@@ -207,170 +208,89 @@
       color: var(--accent-bright);
     }
 
-    /* --- RENDSZERKÖVETELMÉNYEK + KLIENS SZEKCIÓ --- */
-    .info-section {
+    /* --- JÁTÉKOSSZÁM GRAFIKON SZEKCIÓ --- */
+    .stats-section {
       width: 100%;
-      max-width: 1320px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 20px 28px 90px;
     }
 
-    .info-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    .specs-column {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .spec-card {
+    .chart-card {
       background: var(--bg-panel);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 10px;
-      padding: 22px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 24px 26px 26px;
     }
 
-    .spec-header {
+    .chart-header {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .spec-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .spec-badge--min {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-    }
-
-    .spec-badge--rec {
-      background: rgba(25, 181, 230, 0.14);
-      color: var(--accent-bright);
-    }
-
-    .spec-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .spec-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .spec-row {
-      display: flex;
-      align-items: baseline;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 14px;
-      font-size: 13.5px;
-    }
-
-    .spec-label {
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .spec-value {
-      color: #ffffff;
-      font-weight: 600;
-      text-align: right;
-    }
-
-    /* --- JOBB OLDALI KLIENS KÁRTYA --- */
-    .client-card {
-      background: var(--bg-panel);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 10px;
-      padding: 26px 26px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .client-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 12px;
-    }
-
-    .client-subtitle {
-      font-size: 14px;
-      font-weight: 700;
-      color: #e5e7eb;
-      line-height: 1.45;
-      margin-bottom: 10px;
-    }
-
-    .client-tagline {
-      font-size: 14px;
-      font-weight: 700;
-      color: #f3f4f6;
       margin-bottom: 20px;
     }
 
-    .client-steps {
-      list-style: none;
-      text-align: left;
-      width: 100%;
-      max-width: 390px;
+    .chart-title-group {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 22px;
-      font-size: 14px;
-      color: #d1d5db;
+      gap: 4px;
     }
 
-    .client-footer-note {
-      font-size: 14px;
+    .chart-title {
+      font-size: 20px;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 18px;
     }
 
-    .client-download-btn {
+    .chart-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .chart-stats-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 11px 24px;
-      border-radius: 6px;
-      background: var(--accent);
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .stat-pill strong {
       color: #ffffff;
-      font-size: 14px;
       font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .client-download-btn:hover {
-      background: #149fd0;
-      transform: translateY(-1px);
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+      animation: pulseDot 1.8s infinite;
     }
 
-    @media (max-width: 1180px) {
-      .info-layout {
-        grid-template-columns: 1fr;
-      }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      height: 360px;
     }
 
     @media (max-width: 820px) {
@@ -389,11 +309,11 @@
       }
 
       .hero-welcome {
-        font-size: 28px;
+        font-size: 33px;
       }
 
-      .specs-column {
-        grid-template-columns: 1fr;
+      .chart-wrapper {
+        height: 270px;
       }
     }
   </style>
@@ -430,14 +350,6 @@
           </svg>
           <span>Közösség</span>
         </a>
-        <a href="#kliens-info" class="top-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span>Launcher letöltés</span>
-        </a>
         <a href="#rules" class="top-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -460,6 +372,14 @@
           </svg>
           <span>Fórum</span>
         </a>
+        <a href="#jatekosok" class="top-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Launcher letöltés</span>
+        </a>
       </nav>
     </header>
 
@@ -473,110 +393,34 @@
       </main>
     </div>
 
-    <section id="kliens-info" class="info-section">
-      <div class="info-layout">
-        <div class="specs-column">
-          <div class="spec-card">
-            <div class="spec-header">
-              <span class="spec-badge spec-badge--min" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M2.5 7H11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              </span>
-              <h2 class="spec-title">Minimum rendszerkövetelmények</h2>
-            </div>
-
-            <div class="spec-list">
-              <div class="spec-row">
-                <span class="spec-label">Operációs Rendszer:</span>
-                <span class="spec-value">Windows 10 64-bit</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">Processzor:</span>
-                <span class="spec-value">Intel Core 2 Quad CPU Q6600 / AMD Phenom 9850</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">Memória:</span>
-                <span class="spec-value">6 GB RAM</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">Videokártya:</span>
-                <span class="spec-value">NVIDIA 9800 GT 1GB / AMD HD 4870 1GB</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">Felbontás:</span>
-                <span class="spec-value">legalább 1600x900</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">Tárhely:</span>
-                <span class="spec-value">10 GB</span>
-              </div>
-            </div>
+    <section id="jatekosok" class="stats-section">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div class="chart-title-group">
+            <h2 class="chart-title">StageMTA – Élő játékosszám</h2>
+            <p class="chart-subtitle">Az elmúlt 24 óra aktivitása (automatikusan frissül)</p>
           </div>
 
-          <div class="spec-card">
-            <div class="spec-header">
-              <span class="spec-badge spec-badge--rec" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              </span>
-              <h2 class="spec-title">Ajánlott rendszerkövetelmények</h2>
+          <div class="chart-stats-pills">
+            <div class="stat-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Jelenleg online: <strong id="current-players">0</strong></span>
             </div>
-
-            <div class="spec-list">
-              <div class="spec-row">
-                <span class="spec-label">Operációs Rendszer:</span>
-                <span class="spec-value">Windows 10/11 64-bit</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">Processzor:</span>
-                <span class="spec-value">Intel Core i5 3470 / AMD X8 FX-8350</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">Memória:</span>
-                <span class="spec-value">12 GB RAM</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">Videokártya:</span>
-                <span class="spec-value">NVIDIA GTX 660 2GB / AMD HD 7870 2GB</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">Felbontás:</span>
-                <span class="spec-value">legalább 1920x1080</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">Tárhely:</span>
-                <span class="spec-value">10 GB SSD</span>
-              </div>
+            <div class="stat-pill">
+              <span>Napi csúcs: <strong id="peak-players">0</strong></span>
             </div>
           </div>
         </div>
 
-        <div class="client-card">
-          <h2 class="client-title">StageMTA kliens</h2>
-          <p class="client-subtitle">Légy részese egy összetartó és aktív RolePlay közösségnek!</p>
-          <p class="client-tagline">Vágj bele a második életedbe, itt minden lehetséges!</p>
-
-          <ol class="client-steps">
-            <li>1. Grand Theft Auto: San Andreas telepítése</li>
-            <li>2. MTA letöltése</li>
-            <li>3. MTA indítása, kliens telepítése</li>
-            <li>4. Csatlakozz az általad kiválasztott szerverre</li>
-          </ol>
-
-          <p class="client-footer-note">Kellemes időtöltést kívánunk!</p>
-
-          <a href="https://multitheftauto.com/" target="_blank" rel="noopener noreferrer" class="client-download-btn">
-            <span>↓</span>
-            <span>MTA letöltése</span>
-          </a>
+        <div class="chart-wrapper">
+          <canvas id="playersChart"></canvas>
         </div>
       </div>
     </section>
   </div>
 
   <script>
+    /* --- PRELOADER --- */
     (function () {
       const preloader = document.getElementById("stagemta-preloader");
       const bar = document.getElementById("stagemta-preloader-bar");
@@ -619,6 +463,158 @@
         pageLoaded = true;
         finishPreloader();
       }, 9000);
+    })();
+
+    /* --- ÉLŐ JÁTÉKOSSZÁM GRAFIKON --- */
+    (function () {
+      const DEMO_MODE = true;
+      const SERVER_API_URL = "https://sajatoldalad.hu/api/players"; // Valódi API esetén: { players: 123 }
+
+      const currentEl = document.getElementById("current-players");
+      const peakEl = document.getElementById("peak-players");
+      const canvas = document.getElementById("playersChart");
+      if (!canvas) return;
+
+      const ctx = canvas.getContext("2d");
+
+      const labels = [
+        "19:15", "20:30", "21:45", "23:00", "00:15", "01:30",
+        "02:45", "04:00", "05:15", "06:30", "07:45", "09:00",
+        "10:15", "11:30", "12:45", "14:00", "15:15", "16:30",
+        "17:45", "19:00"
+      ];
+
+      const playerData = [
+        195, 202, 208, 190, 155, 98,
+        48, 12, 10, 14, 24, 38,
+        62, 92, 128, 138, 146, 165,
+        172, 178
+      ];
+
+      function updateStats() {
+        const current = playerData[playerData.length - 1];
+        const peak = Math.max(...playerData);
+        if (currentEl) currentEl.textContent = current;
+        if (peakEl) peakEl.textContent = peak;
+      }
+
+      const gradient = ctx.createLinearGradient(0, 0, 0, 340);
+      gradient.addColorStop(0, "rgba(25, 181, 230, 0.28)");
+      gradient.addColorStop(1, "rgba(25, 181, 230, 0.0)");
+
+      const chart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "StageMTA",
+            data: playerData,
+            borderColor: "#10b981",
+            backgroundColor: gradient,
+            borderWidth: 2,
+            tension: 0.32,
+            fill: true,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            pointHoverBackgroundColor: "#3be8ff",
+            pointHoverBorderColor: "#101215",
+            pointHoverBorderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: "index",
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              display: true,
+              position: "top",
+              labels: {
+                color: "#e5e7eb",
+                boxWidth: 16,
+                font: { size: 13, weight: "600" }
+              }
+            },
+            tooltip: {
+              backgroundColor: "rgba(16, 18, 21, 0.95)",
+              borderColor: "rgba(255, 255, 255, 0.12)",
+              borderWidth: 1,
+              titleColor: "#9ca3af",
+              bodyColor: "#ffffff",
+              padding: 10,
+              callbacks: {
+                label: (context) => ` Játékosok: ${context.parsed.y} fő`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: {
+                color: "rgba(255, 255, 255, 0.04)"
+              },
+              ticks: {
+                color: "#9ca3af",
+                font: { size: 11 },
+                maxRotation: 40,
+                minRotation: 40
+              }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 220,
+              grid: {
+                color: "rgba(255, 255, 255, 0.05)"
+              },
+              ticks: {
+                color: "#9ca3af",
+                font: { size: 11 },
+                stepSize: 20
+              }
+            }
+          }
+        }
+      });
+
+      updateStats();
+
+      function formatTime(date) {
+        const h = String(date.getHours()).padStart(2, "0");
+        const m = String(date.getMinutes()).padStart(2, "0");
+        return `${h}:${m}`;
+      }
+
+      async function fetchLivePlayers() {
+        if (DEMO_MODE) {
+          const last = playerData[playerData.length - 1];
+          const delta = Math.floor(Math.random() * 11) - 4; // enyhe növekedés/ingadozás
+          const next = Math.max(0, last + delta);
+          playerData.push(next);
+          labels.push(formatTime(new Date()));
+        } else {
+          try {
+            const res = await fetch(SERVER_API_URL);
+            const json = await res.json();
+            playerData.push(Number(json.players) || 0);
+            labels.push(formatTime(new Date()));
+          } catch (e) {
+            return;
+          }
+        }
+
+        if (playerData.length > 24) {
+          playerData.shift();
+          labels.shift();
+        }
+
+        chart.update();
+        updateStats();
+      }
+
+      // 5 másodpercenként frissít demo módban (valódi szervernél érdemes 30000-60000 ms-re állítani)
+      setInterval(fetchLivePlayers, DEMO_MODE ? 5000 : 30000);
     })();
   </script>
 </body>
